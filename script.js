@@ -314,7 +314,7 @@
   $$(".reveal, .clip-reveal, .split, .tileband, .footer__word").forEach((el) => io.observe(el));
 
   /* -------------------------------------------------------
-     MARQUEE (loops, speeds up with scroll velocity)
+     MARQUEE (constant speed, fixed direction)
      ------------------------------------------------------- */
   const rows = $$(".marquee__row").map((row) => {
     const track = row.querySelector(".marquee__track");
@@ -346,6 +346,18 @@
   sizeGallery();
 
   /* -------------------------------------------------------
+     SWIPE HINTS — fade out once the user starts swiping
+     ------------------------------------------------------- */
+  const hideHintOnScroll = (scroller, hint) => {
+    if (!scroller || !hint) return;
+    scroller.addEventListener("scroll", () => {
+      if (scroller.scrollLeft > 30) hint.classList.add("is-seen");
+    }, { passive: true });
+  };
+  hideHintOnScroll($(".popular__grid"), $(".hint--popular"));
+  hideHintOnScroll(gTrack, $(".hint--gallery"));
+
+  /* -------------------------------------------------------
      OPEN / CLOSED STATUS (Pacific time, 6am–7pm daily)
      ------------------------------------------------------- */
   // Set your hours (24h clock) and time zone here
@@ -372,16 +384,11 @@
   const footerYear = $(".year");
   if (footerYear) footerYear.textContent = new Date().getFullYear();
 
-  let lastY = scrollY;
-  let velocity = 0;
   let navY = scrollY;
 
   function frame() {
     const y = scrollY;
     const vh = innerHeight;
-    const delta = y - lastY;
-    lastY = y;
-    velocity = lerp(velocity, delta, 0.1);
 
     // cursor ring follow
     if (cursor && cursor.isConnected) {
@@ -398,9 +405,9 @@
 
     if (!reduceMotion) {
       // marquee
-      const boost = 1 + Math.min(Math.abs(velocity) * 0.25, 6);
+      const MARQUEE_SPEED = 0.6; // pixels per frame
       rows.forEach((r) => {
-        r.x -= 0.6 * boost * r.dir * (velocity < 0 ? -1 : 1);
+        r.x -= MARQUEE_SPEED * r.dir;
         if (r.w) {
           if (r.x <= -r.w) r.x += r.w;
           if (r.x > 0) r.x -= r.w;

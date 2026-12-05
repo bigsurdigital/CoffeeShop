@@ -1,0 +1,13 @@
+Example photos — all from Unsplash (https://unsplash.com/license)
+Free to use, including commercially. Attribution is appreciated but not required.
+These are placeholders: swap them for the shop's own photos before launch.
+
+story-cafe.jpg            https://unsplash.com/photos/1554118811-1e0d58224f24
+popular-1-mocha.jpg       https://unsplash.com/photos/1572442388796-11668a67e53d
+popular-2-latte.jpg       https://unsplash.com/photos/1541167760496-1628856ab772
+popular-3-cold-brew.jpg   https://unsplash.com/photos/1461023058943-07fcbe16d735
+gallery-1-counter.jpg     https://unsplash.com/photos/1461988091159-192b6df7054f
+gallery-2-to-go.jpg       https://unsplash.com/photos/1578314675249-a6910f80cc4e
+gallery-3-pour-over.jpg   https://unsplash.com/photos/1442512595331-e89e73853f31
+
+(If a link above doesn't open, search the ID at images.unsplash.com/photo-<ID>.)
