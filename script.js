@@ -237,24 +237,6 @@
   }
 
   /* -------------------------------------------------------
-     TILE BAND (SVG line drawing)
-     ------------------------------------------------------- */
-  const tileRow = $(".tileband__row");
-  if (tileRow) {
-    const tileSVG = `
-      <svg viewBox="0 0 100 100" class="spin">
-        <rect class="draw" pathLength="1" x="0.5" y="0.5" width="99" height="99"/>
-        <path class="draw" pathLength="1" d="M32 32 A18 18 0 0 1 68 32 A18 18 0 0 1 68 68 A18 18 0 0 1 32 68 A18 18 0 0 1 32 32 Z"/>
-        <path class="draw" pathLength="1" d="M41 41 A9 9 0 0 1 59 41 A9 9 0 0 1 59 59 A9 9 0 0 1 41 59 A9 9 0 0 1 41 41 Z"/>
-        <path class="draw" pathLength="1" d="M0 18 A18 18 0 0 0 18 0 M82 0 A18 18 0 0 0 100 18 M100 82 A18 18 0 0 0 82 100 M18 100 A18 18 0 0 0 0 82"/>
-        <path class="draw" pathLength="1" d="M50 4 L56 10 L50 16 L44 10 Z M96 50 L90 56 L84 50 L90 44 Z M50 96 L44 90 L50 84 L56 90 Z M4 50 L10 44 L16 50 L10 56 Z"/>
-        <circle class="dot" cx="50" cy="50" r="3"/>
-      </svg>`;
-    const n = Math.ceil(innerWidth / 140) + 1;
-    tileRow.innerHTML = Array.from({ length: n }, () => tileSVG).join("");
-  }
-
-  /* -------------------------------------------------------
      MENU TABS
      ------------------------------------------------------- */
   const list = $("[data-list]");
@@ -311,7 +293,7 @@
     },
     { threshold: 0.2, rootMargin: "0px 0px -8% 0px" }
   );
-  $$(".reveal, .clip-reveal, .split, .tileband, .footer__word").forEach((el) => io.observe(el));
+  $$(".reveal, .clip-reveal, .split, .footer__word").forEach((el) => io.observe(el));
 
   /* -------------------------------------------------------
      MARQUEE (constant speed, fixed direction)
