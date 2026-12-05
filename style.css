@@ -1046,6 +1046,18 @@ body::after {
 .reveal.in { opacity: 1; transform: none; }
 
 /* =========================================================
+   TOUCH DEVICES — no hover, so photos colorize as they
+   scroll/swipe into the middle of the screen (see script.js)
+   ========================================================= */
+@media (hover: none) {
+  .story__wide.is-color img,
+  .pop__img.is-color img,
+  .card--img.is-color img { filter: grayscale(0) contrast(1); }
+  .pop__img.is-color img,
+  .card--img.is-color img { transform: scale(1); }
+}
+
+/* =========================================================
    REDUCED MOTION
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {

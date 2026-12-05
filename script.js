@@ -346,6 +346,17 @@
   sizeGallery();
 
   /* -------------------------------------------------------
+     TOUCH: colorize photos when they're in the middle of the screen
+     ------------------------------------------------------- */
+  if (window.matchMedia("(hover: none)").matches) {
+    const colorIO = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle("is-color", e.isIntersecting)),
+      { rootMargin: "-30% -15% -30% -15%", threshold: 0 }
+    );
+    $$(".story__wide, .pop__img, .card--img").forEach((el) => colorIO.observe(el));
+  }
+
+  /* -------------------------------------------------------
      SWIPE HINTS — fade out once the user starts swiping
      ------------------------------------------------------- */
   const hideHintOnScroll = (scroller, hint) => {
